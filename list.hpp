@@ -36,7 +36,13 @@ class List
         size_t size;
         Node<T>* sentinel;
     public:
-
+        using value_type = T;
+        using size_type = std::size_t;
+        using difference_type = std::ptrdiff_t;
+        using reference = value_type&;
+        using const_reference = const value_type&;
+        using pointer = value_type*;
+        using const_pointer = const value_type*;
         class iterator
         {
           private:
@@ -134,9 +140,9 @@ class List
         List(const List& other);
         List(List&& other) noexcept;
         List& operator=(const List& other);
-        // List& operator=(List&& other);
-        // ~List();
-        // void assign(size_t count, const T& value);
+        List& operator=(List&& other) noexcept;
+        ~List();
+        void assign(size_t count, const T& value);
 
         // Element access
         T& front() { if (size) return sentinel->next->data; }
@@ -163,8 +169,10 @@ class List
         void pop_front() { erase(begin()); };
         void swap(List<T>& other);
 
-        // template<typename ... Args>
-        // void emplace(size_t pos, Args&&...args);
+        template<typename... Args>
+        iterator emplace(iterator pos, Args&&...args);
+        template<typename... Args>
+        iterator emplace_back(Args&&...args) {emplace(end(), std::forward<Args>(args)...);}
 
         // // Operations
         // void sort();

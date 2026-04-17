@@ -1,6 +1,7 @@
 //Modifiers
 #include <utility>
-#include "header.hpp"
+#include "vector.hpp"
+
 template<typename T>
 void vector<T>::reallocate(size_t capacity) {
     T* tmp = new T[capacity];
@@ -104,7 +105,7 @@ const T& vector<T>::operator[](size_t index) const {
 }
 
 template<typename T>
-T& vector<T>::first() { 
+T& vector<T>::first() {
     if (_size > 0) return _data[0];
     else throw std::out_of_range("index out of range");
 }
@@ -116,13 +117,13 @@ const T& vector<T>::first() const {
 }
 
 template<typename T>
-T& vector<T>::last() { 
+T& vector<T>::back() { 
     if (_size > 0) return _data[_size - 1];
     else throw std::out_of_range("index out of range");
 }
 
 template<typename T>
-const T& vector<T>::last() const {
+const T& vector<T>::back() const {
     if (_size > 0) return _data[_size - 1];
     else throw std::out_of_range("index out of range");
 }
@@ -139,7 +140,7 @@ template<typename T>
 bool vector<T>::empty() const noexcept { return _size == 0; }
 
 template<typename T>
-size_t vector<T>::size() const noexcept { return _size; }
+constexpr size_t vector<T>::size() const noexcept { return _size; }
 
 template<typename T>
 void vector<T>::reserve(size_t capacity) {
@@ -235,20 +236,20 @@ void vector<T>::erase(const size_t first, const size_t last) {
 template<typename T>
 void vector<T>::push_back(const T& value) {
     if (_size + 1 >= _capacity) { reallocate(_capacity == 0 ? 1 : _capacity * 2); }
-    _data[_size-1] = value;
+    _data[_size++] = value;
 }
 
 template<typename T>
 void vector<T>::push_back(T&& value) {
     if (_size + 1 >= _capacity) { reallocate(_capacity == 0 ? 1 : _capacity * 2); }
-    _data[_size-1] = std::move(value);
+    _data[_size++] = std::move(value);
 }
 
 template<typename T>
 template<class... Args >
 void vector<T>::emplace_back( Args&&... args ) {
     if (_size + 1 >= _capacity) { reallocate(_capacity == 0 ? 1 : _capacity * 2); }
-    new(&_data[_size-1]) T(std::forward<Args>(args)...);
+    new(&_data[_size++]) T(std::forward<Args>(args)...);
 }
 
 template<typename T>

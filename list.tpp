@@ -55,7 +55,30 @@ List<T>& List<T>::operator=(const List& other)
     return *this;
 }
 
+template <typename T>
+List<T>& List<T>::operator=(List&& other) noexcept
+{
+    if (this == &other) return *this;
 
+    clear();
+    delete sentinel;
+
+    sentinel = other.sentinel;
+    size = other.size;
+
+    other.sentinel = new Node<T>{};
+    other.sentinel->next = other.sentinel->prev = other.sentinel;
+    other.size = 0;
+
+    return *this;
+}
+
+template<typename T>
+List<T>::~List() 
+{
+    clear();
+    delete sentinel;
+}
 // Modifiers
 template <typename T>
 void List<T>::clear()
@@ -135,7 +158,25 @@ List<T>::erase(iterator first, iterator last)
     return last;
 }
 
+template <typename T>
+template <typename... Args>
+typename List<T>::iterator
+List<T>::emplace(iterator pos, Args&&... args)
+{
+    Node<T>* curr = pos.curr;
 
+    Node<T>* n = new Node<T>(
+        curr->prev,
+        curr,
+        T(std::forward<Args>(args)...)
+    );
+
+    curr->prev->next = n;
+    curr->prev = n;
+
+    ++size;
+    return iterator(n);
+}
 // template <typename T>
 // List<T>::List(const List& other) : _head{nullptr}, _tail{nullptr}
 // {

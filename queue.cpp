@@ -2,11 +2,11 @@
 #include <iostream>
 #include <queue>
 #include <random>
-#include "list"
+#include "list.hpp"
 #include <vector>
 #include <string>
 
-template <typename T, typename Container = std::list<T>>
+template <typename T, typename Container = List<T>>
 class Queue
 {
     public:
@@ -37,7 +37,7 @@ class Queue
 
 
         constexpr bool empty() const { return cont_.empty(); }
-        constexpr size_t size() const { return cont_.size(); }
+        constexpr size_t Size() const { return cont_.Size(); }
 
 
         constexpr void push(const value_type& value) { cont_.push_back(value); }
@@ -60,13 +60,6 @@ class Queue
 };
 
 
-#include <cassert>
-#include <iostream>
-#include <queue>
-#include <random>
-#include <vector>
-#include <string>
-
 // assume Queue is defined above
 
 int main() {
@@ -81,7 +74,7 @@ int main() {
         q.push(i);
     }
 
-    assert(q.size() == N);
+    assert(q.Size() == N);
 
     for (int i = 0; i < N; i++) {
         assert(q.front() == i);
@@ -123,8 +116,8 @@ int main() {
     Queue<int> b = a;            // copy
     Queue<int> c = std::move(a); // move
 
-    assert(b.size() == 50000);
-    assert(c.size() == 50000);
+    assert(b.Size() == 50000);
+    assert(c.Size() == 50000);
 
     std::cout << "Copy/move stress passed\n";
 
@@ -139,8 +132,8 @@ int main() {
 
     x.swap(y);
 
-    assert(x.size() == 30000);
-    assert(y.size() == 10000);
+    assert(x.Size() == 30000);
+    assert(y.Size() == 10000);
 
     assert(x.front() == 0);
     assert(y.front() == 0);
